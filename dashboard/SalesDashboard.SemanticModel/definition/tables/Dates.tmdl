@@ -1,0 +1,33 @@
+/// One row for each report date. Use Date from here on every chart that runs over days.
+table Dates
+	lineageTag: 13e8d18a-fb69-5b53-9e2c-874eeecc8a65
+
+	column Date
+		dataType: dateTime
+		formatString: dd mmm
+		lineageTag: bfa2e782-1088-59d4-b1eb-d6e64581fac9
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Date]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Recent
+		dataType: string
+		isHidden
+		lineageTag: 1c04208a-0ad5-5d9e-b441-a45cd225c317
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Recent]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Dates = calculated
+		mode: import
+		source =
+				VAR reports = DISTINCT ( Routes[Report Date] )
+				VAR named = SELECTCOLUMNS ( reports, "Date", Routes[Report Date] )
+				RETURN ADDCOLUMNS ( named, "Recent", IF ( COUNTROWS ( FILTER ( reports, Routes[Report Date] > [Date] ) ) < 10, "Yes", "No" ) )
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,906 @@
+table Routes
+	lineageTag: 6827fae2-73e9-551a-b45b-11d759d5ac68
+
+	/// Presales orders plus van invoices, in cases. Counter sales are separate.
+	measure 'Cases Sold' = SUM ( Routes[Cases] )
+		formatString: #,0
+		displayFolder: Sales
+		lineageTag: 3b1e000f-bb3b-56e7-ae4e-d8a447ff6e5c
+
+	/// Cases invoiced by van routes.
+	measure 'Van Sales Cases' = CALCULATE ( [Cases Sold], KEEPFILTERS ( Routes[Route Type] = "Van sales" ) )
+		formatString: #,0
+		displayFolder: Sales
+		lineageTag: 30ed57a3-7e1a-5855-94f6-c6fffa80caf4
+
+	/// Cases ordered through presales routes.
+	measure 'Presales Cases' = CALCULATE ( [Cases Sold], KEEPFILTERS ( Routes[Route Type] = "Presales" ) )
+		formatString: #,0
+		displayFolder: Sales
+		lineageTag: 9499cf54-f19e-5096-9396-6b6d174941c8
+
+	/// Counted once per location.
+	measure 'Counter Sales Cases' = SUMX ( SUMMARIZE ( Routes, Routes[Report Date], Routes[Location Code], "@v", MAX ( Routes[Counter Cases per Location] ) ), [@v] )
+		formatString: #,0
+		displayFolder: Sales
+		lineageTag: 13f3e88f-3a57-5ee1-8d7c-1c53752d4ec6
+
+	/// Total cases divided by total productive calls, not an average of route averages.
+	measure 'Cases per Productive Call' = DIVIDE ( [Cases Sold], [Productive Calls] )
+		formatString: #,0.0
+		displayFolder: Sales
+		lineageTag: 364c8d0b-0cc5-5240-b973-4c39d6c84903
+
+	/// Routes in the report. Locations without a route are left out.
+	measure 'Routes Listed' = DIVIDE ( CALCULATE ( COUNTROWS ( Routes ), Routes[Status] <> "No route" ), [Reports] )
+		formatString: #,0
+		displayFolder: Routes
+		lineageTag: a9d5c6c8-c72a-5aa7-b648-83f582c3a007
+
+	/// Routes with at least one visit.
+	measure 'Routes Started' = DIVIDE ( CALCULATE ( COUNTROWS ( Routes ), Routes[Status] = "Started" ), [Reports] )
+		formatString: #,0
+		displayFolder: Routes
+		lineageTag: e1560aa7-dfa5-53cf-bd2f-6766084439a1
+
+	/// Routes with no visit at all.
+	measure 'Routes Not Started' = DIVIDE ( CALCULATE ( COUNTROWS ( Routes ), Routes[Status] = "Not started" ), [Reports] )
+		formatString: #,0
+		displayFolder: Routes
+		lineageTag: 7f7f72e3-a585-53aa-99dd-e90af32a0ef3
+
+	/// Routes started out of routes listed.
+	measure 'Routes Started %' = DIVIDE ( [Routes Started], [Routes Listed] )
+		formatString: 0.0%
+		displayFolder: Routes
+		lineageTag: 7bfed774-3455-5d70-91b1-882921ee5b0d
+
+	measure 'Van Routes Started' = CALCULATE ( [Routes Started], KEEPFILTERS ( Routes[Route Type] = "Van sales" ) )
+		formatString: #,0
+		displayFolder: Routes
+		lineageTag: 87c9b52a-5091-5fb4-9dc6-574581256d45
+
+	measure 'Presales Routes Started' = CALCULATE ( [Routes Started], KEEPFILTERS ( Routes[Route Type] = "Presales" ) )
+		formatString: #,0
+		displayFolder: Routes
+		lineageTag: 0f44cae8-fd4f-5b5f-8f72-e5126859ae83
+
+	/// All outlet visits, planned and unplanned.
+	measure Visits = SUM ( Routes[Visit Count] )
+		formatString: #,0
+		displayFolder: Visits
+		lineageTag: 312ec820-06c4-5867-b893-496cc4528435
+
+	/// Visits that led to a sale or an order.
+	measure 'Productive Calls' = SUM ( Routes[Productive Count] )
+		formatString: #,0
+		displayFolder: Visits
+		lineageTag: 23a4d67b-6cfe-5a57-a2f5-9e94b0f4bb9e
+
+	/// Productive calls out of visits.
+	measure 'Strike Rate' = DIVIDE ( [Productive Calls], [Visits] )
+		formatString: 0.0%
+		displayFolder: Visits
+		lineageTag: 0a62b72c-0c0c-5523-806d-bd4511b0dee1
+
+	/// Planned visits done out of planned outlets, on routes that started. Leaves out units that list nearly every outlet as the plan.
+	measure 'Plan Compliance' = CALCULATE ( DIVIDE ( SUM ( Routes[Planned Visit Count] ), SUM ( Routes[Planned Outlets] ) ), Routes[Plan Basis] = "Daily plan" )
+		formatString: 0.0%
+		displayFolder: Visits
+		lineageTag: 5b876f29-ed6f-55c8-90ef-a2a377e721b9
+
+	/// Counted once per location.
+	measure 'PSRs Listed' = DIVIDE ( SUMX ( SUMMARIZE ( Routes, Routes[Report Date], Routes[Location Code], "@v", MAX ( Routes[PSR Count] ) ), [@v] ), [Reports] )
+		formatString: #,0
+		displayFolder: Attendance
+		lineageTag: cdd7ee53-085e-504b-9a97-270032641df5
+
+	/// Counted once per location.
+	measure 'PSRs Started' = DIVIDE ( SUMX ( SUMMARIZE ( Routes, Routes[Report Date], Routes[Location Code], "@v", MAX ( Routes[PSR Started Count] ) ), [@v] ), [Reports] )
+		formatString: #,0
+		displayFolder: Attendance
+		lineageTag: 1623385c-2c9c-56b2-9ef6-2155f7ef6125
+
+	/// Start of day done out of PSRs listed.
+	measure 'PSRs Started %' = DIVIDE ( [PSRs Started], [PSRs Listed] )
+		formatString: 0.0%
+		displayFolder: Attendance
+		lineageTag: b30f4132-c703-554b-9240-9290f087c561
+
+	/// Counted once per location.
+	measure 'Vans Listed' = DIVIDE ( SUMX ( SUMMARIZE ( Routes, Routes[Report Date], Routes[Location Code], "@v", MAX ( Routes[Van Count] ) ), [@v] ), [Reports] )
+		formatString: #,0
+		displayFolder: Attendance
+		lineageTag: 548a385c-f1c3-5613-8245-b550ee42287a
+
+	/// Counted once per location.
+	measure 'Vans Started' = DIVIDE ( SUMX ( SUMMARIZE ( Routes, Routes[Report Date], Routes[Location Code], "@v", MAX ( Routes[Van Started Count] ) ), [@v] ), [Reports] )
+		formatString: #,0
+		displayFolder: Attendance
+		lineageTag: 35f45308-4638-558e-a7fc-e0636b9c17d9
+
+	/// Start of day done out of vans listed.
+	measure 'Vans Started %' = DIVIDE ( [Vans Started], [Vans Listed] )
+		formatString: 0.0%
+		displayFolder: Attendance
+		lineageTag: 09654cc1-39dd-5efc-b5ad-cc626ac4a8c3
+
+	/// Routes that average under one minute per visit, out of routes with more than one visit.
+	measure 'Logged in Bulk %' = VAR multi = CALCULATE ( COUNTROWS ( Routes ), Routes[Visit Count] > 1 ) VAR bulk = COUNTROWS ( FILTER ( Routes, Routes[Visit Count] > 1 && Routes[Minutes] < Routes[Visit Count] ) ) RETURN DIVIDE ( bulk + 0, multi )
+		formatString: 0.0%
+		displayFolder: Checks
+		lineageTag: f408be91-1acc-5231-b6de-5a9549d0012a
+
+	/// Routes marked in the Check column of the cleaned workbook.
+	measure 'Entries to Check' = DIVIDE ( CALCULATE ( COUNTROWS ( Routes ), Routes[Entry Check] <> "None" ), [Reports] )
+		formatString: #,0
+		displayFolder: Checks
+		lineageTag: 9353302d-a880-5235-806f-c285135ffe3a
+
+	/// Cases labelled retailer in the report.
+	measure 'Retailer Sales' = SUM ( Routes[Retailer Label Cases] )
+		formatString: #,0
+		displayFolder: Sales
+		lineageTag: 291c4fa1-5164-56b6-a537-f9afffa86b23
+
+	/// Cases labelled wholesale in the report.
+	measure 'Wholesale Sales' = SUM ( Routes[Wholesale Label Cases] )
+		formatString: #,0
+		displayFolder: Sales
+		lineageTag: 5a56e38c-3d9a-5912-bbc0-6a724c4fdab8
+
+	/// Cases with neither label.
+	measure 'Unlabelled Sales' = SUM ( Routes[No Label Cases] )
+		formatString: #,0
+		displayFolder: Sales
+		lineageTag: d54f4af6-52f5-5d30-8bd8-accbcef56798
+
+	/// Average cases for each route that started.
+	measure 'Cases per Started Route' = DIVIDE ( [Cases Sold], [Routes Started] * [Reports] )
+		formatString: #,0
+		displayFolder: Sales
+		lineageTag: 769dde78-2382-53f9-8ce2-47c5e309f4b7
+
+	/// Teams that signed in for the day.
+	measure 'Routes Signed In' = IF ( "Presales" IN VALUES ( Routes[Route Type] ), [PSRs Started] ) + IF ( "Van sales" IN VALUES ( Routes[Route Type] ), [Vans Started] )
+		formatString: #,0
+		displayFolder: Routes
+		lineageTag: 7a5a514f-42ed-527f-b7aa-7afa0370ed94
+
+	/// Routes that sold at least something.
+	measure 'Routes With a Sale' = DIVIDE ( CALCULATE ( COUNTROWS ( Routes ), Routes[Cases] > 0 ), [Reports] )
+		formatString: #,0
+		displayFolder: Routes
+		lineageTag: ffb67076-dd5b-56c0-adc3-2f75cf389b23
+
+	measure 'Presales Not Started' = CALCULATE ( [Routes Not Started], KEEPFILTERS ( Routes[Route Type] = "Presales" ) )
+		formatString: #,0
+		displayFolder: Routes
+		lineageTag: d2c42adb-2256-5dc5-aa86-73e14b07646e
+
+	measure 'Van Not Started' = CALCULATE ( [Routes Not Started], KEEPFILTERS ( Routes[Route Type] = "Van sales" ) )
+		formatString: #,0
+		displayFolder: Routes
+		lineageTag: ea4e969d-5323-5ea1-9d07-ceb58af1d35b
+
+	/// Planned visits done, in units with a real daily plan.
+	measure 'Planned Done' = CALCULATE ( SUM ( Routes[Planned Visit Count] ), Routes[Plan Basis] = "Daily plan" )
+		formatString: #,0
+		displayFolder: Visits
+		lineageTag: 3371116a-c153-518f-b7ef-d752b48c75b7
+
+	/// Planned outlets not visited, on routes that started.
+	measure 'Planned Missed' = CALCULATE ( SUM ( Routes[Planned Outlets] ) - SUM ( Routes[Planned Visit Count] ), Routes[Plan Basis] = "Daily plan" )
+		formatString: #,0
+		displayFolder: Visits
+		lineageTag: 7b47e4a6-ec18-5914-952f-0a8c16ac47e6
+
+	/// Cases on routes that have a team leader.
+	measure 'Named Leader Cases' = CALCULATE ( [Cases Sold], KEEPFILTERS ( Routes[Team Leader] <> "Not assigned" ) )
+		formatString: #,0
+		displayFolder: Sales
+		lineageTag: 77049e6a-5723-591a-9f46-0714e0181f1c
+
+	measure 'Unassigned Line' = VAR c = CALCULATE ( [Cases Sold], Routes[Team Leader] = "Not assigned" ) RETURN "By cases sold. Another " & FORMAT ( c + 0, "#,0" ) & " cases have no team leader assigned"
+		displayFolder: Text
+		lineageTag: 4987fdb1-3afc-5c05-abca-93ba8c3eb5f1
+
+	/// Share of van routes with a first visit by this hour.
+	measure 'Van Started by Hour' = VAR h = MAX ( Routes[First Visit Hour Sort] ) RETURN IF ( NOT ISBLANK ( h ), DIVIDE ( CALCULATE ( [Van Routes Started], REMOVEFILTERS ( Routes[First Visit Hour], Routes[First Visit Hour Sort] ), Routes[First Visit Hour Sort] <= h ), CALCULATE ( [Routes Listed], REMOVEFILTERS ( Routes[First Visit Hour], Routes[First Visit Hour Sort] ), KEEPFILTERS ( Routes[Route Type] = "Van sales" ) ) ) )
+		formatString: 0%
+		displayFolder: Routes
+		lineageTag: 76a92e98-7787-53f8-bb4c-365991f3bbac
+
+	/// Share of presales routes with a first visit by this hour.
+	measure 'Presales Started by Hour' = VAR h = MAX ( Routes[First Visit Hour Sort] ) RETURN IF ( NOT ISBLANK ( h ), DIVIDE ( CALCULATE ( [Presales Routes Started], REMOVEFILTERS ( Routes[First Visit Hour], Routes[First Visit Hour Sort] ), Routes[First Visit Hour Sort] <= h ), CALCULATE ( [Routes Listed], REMOVEFILTERS ( Routes[First Visit Hour], Routes[First Visit Hour Sort] ), KEEPFILTERS ( Routes[Route Type] = "Presales" ) ) ) )
+		formatString: 0%
+		displayFolder: Routes
+		lineageTag: ef7abf87-e2c7-53b4-bb29-1fd5f898fbbc
+
+	/// What a typical route of the same unit and route type sold that day.
+	measure 'Similar Route Cases' = SUM ( Routes[Typical Cases] )
+		formatString: #,0
+		displayFolder: Missed sales
+		lineageTag: 5947a36d-c60b-5cf5-998b-073511efe087
+
+	/// Estimate. Routes that did not start, valued at the sales of a typical similar route.
+	measure 'Estimated Cases Lost' = CALCULATE ( [Similar Route Cases], KEEPFILTERS ( Routes[Status] = "Not started" ) )
+		formatString: #,0
+		displayFolder: Missed sales
+		lineageTag: b88e4639-2673-58f2-94ee-23f37eedc597
+
+	/// Top of the axis on the Missed sales chart.
+	measure 'Lost Axis Top' = [Estimated Cases Lost] * 1.2
+		formatString: #,0
+		displayFolder: Missed sales
+		lineageTag: 49f0a89e-58a2-5bcc-b875-9303f41e888b
+
+	/// Estimated cases lost, compared with cases sold.
+	measure 'Lost Share' = DIVIDE ( [Estimated Cases Lost], [Cases Sold] )
+		formatString: 0.0%
+		displayFolder: Missed sales
+		lineageTag: e9e43d16-c545-5773-97d6-cb89f4da9fe2
+
+	/// Routes with 10 or more visits that sold less than half of a typical similar route.
+	measure 'Routes Below Similar' = DIVIDE ( CALCULATE ( COUNTROWS ( Routes ), KEEPFILTERS ( Routes[Below Similar] = "Yes" ) ), [Reports] )
+		formatString: #,0
+		displayFolder: Missed sales
+		lineageTag: d37e815f-f5a3-59d7-8567-7965d0b31878
+
+	/// How far those routes are below a typical similar route.
+	measure 'Cases Short' = CALCULATE ( [Similar Route Cases] - [Cases Sold], KEEPFILTERS ( Routes[Below Similar] = "Yes" ) )
+		formatString: #,0
+		displayFolder: Missed sales
+		lineageTag: c272e3d6-b80d-5fa9-8c14-7d9febb0be99
+
+	/// Average number of visits on routes that started.
+	measure 'Visits per Started Route' = DIVIDE ( [Visits], [Routes Started] * [Reports] )
+		formatString: #,0.0
+		displayFolder: Sales drivers
+		lineageTag: ea83aa34-ab52-503b-b22f-592824dd7210
+
+	/// Visits out of all outlets on routes that started.
+	measure 'Outlet Coverage' = DIVIDE ( [Visits], SUM ( Routes[Outlets] ) )
+		formatString: 0.0%
+		displayFolder: Sales drivers
+		lineageTag: 4d9fc391-1588-529a-b0ab-596d16c8ecbb
+
+	/// Cases from the route that sold most.
+	measure 'Biggest Route Cases' = VAR r = ADDCOLUMNS ( SUMMARIZE ( Routes, Routes[Location Code], Routes[Route Code] ), "@c", [Cases Sold] ) RETURN MAXX ( r, [@c] )
+		formatString: #,0
+		displayFolder: Sales drivers
+		lineageTag: b5713400-2d54-5d49-80ef-143a89040a18
+
+	/// Cases from the second and third biggest routes.
+	measure 'Next Two Routes Cases' = VAR r = ADDCOLUMNS ( SUMMARIZE ( Routes, Routes[Location Code], Routes[Route Code] ), "@c", [Cases Sold] ) RETURN SUMX ( TOPN ( 3, r, [@c], DESC, Routes[Location Code], ASC, Routes[Route Code], ASC ), [@c] ) - MAXX ( r, [@c] )
+		formatString: #,0
+		displayFolder: Sales drivers
+		lineageTag: 6b41ce89-cfd0-5417-b170-2c4c07e9aaaf
+
+	/// Cases from all other routes.
+	measure 'Other Routes Cases' = [Cases Sold] - [Biggest Route Cases] - [Next Two Routes Cases]
+		formatString: #,0
+		displayFolder: Sales drivers
+		lineageTag: d16c8ce7-534a-54a9-9e0a-8a1097598aef
+
+	/// Share of cases that comes from the biggest route of each unit.
+	measure 'Biggest Route Share' = DIVIDE ( SUMX ( VALUES ( Routes[Unit] ), [Biggest Route Cases] ), [Cases Sold] )
+		formatString: 0.0%
+		displayFolder: Sales drivers
+		lineageTag: e3fab368-c9c9-506b-b710-73754910f3d3
+
+	measure 'Header Line' = VAR a = MIN ( Dates[Date] ) VAR b = MAX ( Dates[Date] ) VAR n = [Reports] VAR h = IF ( n = 1, "Report of " & FORMAT ( b, "dd mmm yyyy", "en-US" ), IF ( YEAR ( a ) <> YEAR ( b ), FORMAT ( a, "d mmm yyyy", "en-US" ), IF ( MONTH ( a ) <> MONTH ( b ), FORMAT ( a, "d mmm", "en-US" ), DAY ( a ) & "" ) ) & " to " & FORMAT ( b, "d mmm yyyy", "en-US" ) & ", " & n & " reports" ) RETURN h
+		displayFolder: Text
+		lineageTag: 69882b86-3ffd-508c-9368-81290416e7e6
+
+	measure 'Top Routes Line' = VAR r = SUMMARIZE ( Routes, Routes[Location Code], Routes[Route Code], "@c", SUM ( Routes[Cases] ) ) RETURN "The 10 biggest routes bring " & FORMAT ( DIVIDE ( SUMX ( TOPN ( 10, r, [@c] ), [@c] ), SUMX ( r, [@c] ) ), "0%" ) & " of these cases"
+		displayFolder: Text
+		lineageTag: d7bfeccf-f980-5481-8fae-6aac9760ed4b
+
+	/// Number of daily reports in the chosen period.
+	measure Reports = COUNTROWS ( Dates )
+		formatString: #,0
+		displayFolder: Period
+		lineageTag: 6668b36f-2bb4-5d05-a89a-95e9d6defefd
+
+	/// How many days in the chosen period the route did not start.
+	measure 'Days Not Started' = CALCULATE ( DISTINCTCOUNT ( Routes[Report Date] ), Routes[Status] = "Not started" )
+		formatString: #,0
+		displayFolder: Period
+		lineageTag: 1b31b4f8-7883-592a-a970-7937943e66b8
+
+	/// Cases sold, written short enough for the middle of a ring.
+	measure 'Cases in Centre' = IF ( [Cases Sold] < 1000000, FORMAT ( [Cases Sold], "#,0", "en-US" ), FORMAT ( [Cases Sold] / 1000000, "0.00", "en-US" ) & "M" )
+		displayFolder: Period
+		lineageTag: 51043619-001f-52c3-be46-31ecd5172ecc
+
+	/// First day of the period to compare with.
+	measure 'Before From' = VAR d = MAX ( 'Period Picker'[Chosen Date] ) RETURN SWITCH ( SELECTEDVALUE ( 'Period Picker'[Period], "Single day" ), "Last 7 days", d - 13, "Month to date", EOMONTH ( d, -2 ) + 1, CALCULATE ( MAX ( Dates[Date] ), REMOVEFILTERS ( 'Period Picker' ), FILTER ( ALL ( Dates ), Dates[Date] < d ) ) )
+		formatString: dd mmm yyyy
+		displayFolder: Period
+		lineageTag: 8cd07146-78ea-583c-befc-87f173bade0e
+
+	/// Last day of the period to compare with.
+	measure 'Before To' = VAR d = MAX ( 'Period Picker'[Chosen Date] ) RETURN SWITCH ( SELECTEDVALUE ( 'Period Picker'[Period], "Single day" ), "Last 7 days", d - 7, "Month to date", EDATE ( d, -1 ), [Before From] )
+		formatString: dd mmm yyyy
+		displayFolder: Period
+		lineageTag: e26c92f7-b526-5d6a-9047-4559369c41e3
+
+	/// Name of the period to compare with.
+	measure 'Before Label' = SWITCH ( SELECTEDVALUE ( 'Period Picker'[Period], "Single day" ), "Last 7 days", "prior 7 days", "Month to date", DAY ( [Before From] ) & " to " & FORMAT ( [Before To], "d mmm", "en-US" ), FORMAT ( [Before To], "d mmm", "en-US" ) )
+		displayFolder: Period
+		lineageTag: 7200e713-e61b-51b3-8bba-1548d425469f
+
+	/// Cases sold per day, against the previous period.
+	measure 'Cases Change' = VAR cur = DIVIDE ( [Cases Sold], [Reports] ) VAR fromDay = [Before From] VAR toDay = [Before To] VAR was = CALCULATE ( DIVIDE ( [Cases Sold], [Reports] ), REMOVEFILTERS ( 'Period Picker' ), FILTER ( ALL ( Dates ), Dates[Date] >= fromDay && Dates[Date] <= toDay ) ) VAR c = DIVIDE ( cur - was, was ) RETURN IF ( ISBLANK ( was ) || was = 0, "Nothing earlier to compare", IF ( ROUND ( c, 3 ) = 0, "Same as ", IF ( SELECTEDVALUE ( 'Period Picker'[Period], "Single day" ) <> "Single day", "Daily " ) & IF ( c > 0, "▲ ", "▼ " ) & FORMAT ( ABS ( c ), "0.0%" ) & " vs " ) & [Before Label] )
+		displayFolder: Period
+		lineageTag: d3395070-660c-5489-8fdc-953d8ccf1762
+
+	/// Counter sales per day, against the previous period.
+	measure 'Counter Change' = VAR cur = DIVIDE ( [Counter Sales Cases], [Reports] ) VAR fromDay = [Before From] VAR toDay = [Before To] VAR was = CALCULATE ( DIVIDE ( [Counter Sales Cases], [Reports] ), REMOVEFILTERS ( 'Period Picker' ), FILTER ( ALL ( Dates ), Dates[Date] >= fromDay && Dates[Date] <= toDay ) ) VAR c = DIVIDE ( cur - was, was ) RETURN IF ( ISBLANK ( was ) || was = 0, "Nothing earlier to compare", IF ( ROUND ( c, 3 ) = 0, "Same as ", IF ( SELECTEDVALUE ( 'Period Picker'[Period], "Single day" ) <> "Single day", "Daily " ) & IF ( c > 0, "▲ ", "▼ " ) & FORMAT ( ABS ( c ), "0.0%" ) & " vs " ) & [Before Label] )
+		displayFolder: Period
+		lineageTag: 00331abe-4f49-5ca0-a91b-5fd2ea823ab9
+
+	/// Routes started per day, against the previous period.
+	measure 'Routes Change' = VAR cur = [Routes Started] VAR fromDay = [Before From] VAR toDay = [Before To] VAR was = CALCULATE ( [Routes Started], REMOVEFILTERS ( 'Period Picker' ), FILTER ( ALL ( Dates ), Dates[Date] >= fromDay && Dates[Date] <= toDay ) ) VAR c = DIVIDE ( cur - was, was ) RETURN IF ( ISBLANK ( was ) || was = 0, "Nothing earlier to compare", IF ( ROUND ( c, 3 ) = 0, "Same as ", IF ( c > 0, "▲ ", "▼ " ) & FORMAT ( ABS ( c ), "0.0%" ) & " vs " ) & [Before Label] )
+		displayFolder: Period
+		lineageTag: 68447160-9406-5e4e-80c4-400f12307e04
+
+	/// Visits per day, against the previous period.
+	measure 'Visits Change' = VAR cur = DIVIDE ( [Visits], [Reports] ) VAR fromDay = [Before From] VAR toDay = [Before To] VAR was = CALCULATE ( DIVIDE ( [Visits], [Reports] ), REMOVEFILTERS ( 'Period Picker' ), FILTER ( ALL ( Dates ), Dates[Date] >= fromDay && Dates[Date] <= toDay ) ) VAR c = DIVIDE ( cur - was, was ) RETURN IF ( ISBLANK ( was ) || was = 0, "Nothing earlier to compare", IF ( ROUND ( c, 3 ) = 0, "Same as ", IF ( SELECTEDVALUE ( 'Period Picker'[Period], "Single day" ) <> "Single day", "Daily " ) & IF ( c > 0, "▲ ", "▼ " ) & FORMAT ( ABS ( c ), "0.0%" ) & " vs " ) & [Before Label] )
+		displayFolder: Period
+		lineageTag: f7e58b77-4247-5b12-b890-001e634f6c3b
+
+	/// Share of visits with a sale, against the previous period.
+	measure 'Sale Rate Change' = VAR cur = [Strike Rate] VAR fromDay = [Before From] VAR toDay = [Before To] VAR was = CALCULATE ( [Strike Rate], REMOVEFILTERS ( 'Period Picker' ), FILTER ( ALL ( Dates ), Dates[Date] >= fromDay && Dates[Date] <= toDay ) ) VAR c = cur - was RETURN IF ( ISBLANK ( was ) || was = 0, "Nothing earlier to compare", IF ( ROUND ( c, 3 ) = 0, "Same as ", IF ( c > 0, "▲ ", "▼ " ) & FORMAT ( ABS ( c ) * 100, "0.0" ) & " points" & " vs " ) & [Before Label] )
+		displayFolder: Period
+		lineageTag: 2ddbf209-8480-5de2-b91f-235182bfe200
+
+	/// Cases per sale, against the previous period.
+	measure 'Per Sale Change' = VAR cur = [Cases per Productive Call] VAR fromDay = [Before From] VAR toDay = [Before To] VAR was = CALCULATE ( [Cases per Productive Call], REMOVEFILTERS ( 'Period Picker' ), FILTER ( ALL ( Dates ), Dates[Date] >= fromDay && Dates[Date] <= toDay ) ) VAR c = DIVIDE ( cur - was, was ) RETURN IF ( ISBLANK ( was ) || was = 0, "Nothing earlier to compare", IF ( ROUND ( c, 3 ) = 0, "Same as ", IF ( c > 0, "▲ ", "▼ " ) & FORMAT ( ABS ( c ), "0.0%" ) & " vs " ) & [Before Label] )
+		displayFolder: Period
+		lineageTag: fc7c0e63-d0c0-5560-a43e-ba60bde049cd
+
+	/// Title above the Day filter. It always names the newest report, whichever day is chosen.
+	measure 'Day Title' = "Day (latest: " & FORMAT ( MAXX ( ALL ( Dates ), Dates[Date] ), "d mmm yyyy", "en-US" ) & ")"
+		displayFolder: Text
+		lineageTag: eefefd42-de31-5c27-9aa2-59c85b7723f9
+
+	/// Routes with usable times: two or more visits, at least one minute per visit, and all visits on the day of the report.
+	measure 'Timed Routes' = CALCULATE ( COUNTROWS ( Routes ), KEEPFILTERS ( Routes[Timed Route] = "Yes" ) )
+		formatString: #,0
+		displayFolder: Time spent
+		lineageTag: a272b4eb-ade4-5ced-8aa5-8d18297fee97
+
+	/// Hours between the first and the last visit, on routes with usable times. Travel and breaks are included.
+	measure 'Timed Hours' = DIVIDE ( CALCULATE ( SUM ( Routes[Minutes] ), KEEPFILTERS ( Routes[Timed Route] = "Yes" ) ), 60 )
+		formatString: #,0
+		displayFolder: Time spent
+		lineageTag: 033d7718-9258-5cfb-aed0-0cd4f60b9ff2
+
+	/// Minutes in the market for each visit that ended in a sale. Time on routes that sold nothing counts too.
+	measure 'Minutes per Sale' = DIVIDE ( [Timed Hours] * 60, CALCULATE ( [Productive Calls], KEEPFILTERS ( Routes[Timed Route] = "Yes" ) ) )
+		formatString: #,0.0
+		displayFolder: Time spent
+		lineageTag: 29aca1b6-0c83-59d9-8e8b-7a0d72b5e3e9
+
+	/// Minutes per sale, only for units with at least 10 routes with usable times, unless a unit is picked.
+	measure 'Minutes per Sale by Unit' = IF ( ISFILTERED ( Routes[Unit] ) || [Timed Routes] >= 10, [Minutes per Sale] )
+		formatString: #,0
+		displayFolder: Time spent
+		lineageTag: c612b53b-911a-504b-a05c-3f97af513d7c
+
+	/// Cases sold for each hour in the market, on routes with usable times.
+	measure 'Cases per Hour' = DIVIDE ( CALCULATE ( [Cases Sold], KEEPFILTERS ( Routes[Timed Route] = "Yes" ) ), [Timed Hours] )
+		formatString: #,0.0
+		displayFolder: Time spent
+		lineageTag: ce206a4f-ec84-57e6-8093-c3b81546e5a7
+
+	/// Half of the routes were out longer than this, half shorter.
+	measure 'Typical Hours per Route' = DIVIDE ( CALCULATE ( MEDIAN ( Routes[Minutes] ), KEEPFILTERS ( Routes[Timed Route] = "Yes" ) ), 60 )
+		formatString: #,0.0
+		displayFolder: Time spent
+		lineageTag: 8b3e8bea-318e-52f3-8da1-3a3b3dd251e5
+
+	/// Estimate: each route's hours, split by its share of visits with a sale. Assumes every visit on a route takes equally long.
+	measure 'Hours With a Sale' = SUMX ( FILTER ( Routes, Routes[Timed Route] = "Yes" ), Routes[Minutes] * DIVIDE ( MIN ( Routes[Productive Count], Routes[Visit Count] ), Routes[Visit Count] ) ) / 60
+		formatString: #,0
+		displayFolder: Time spent
+		lineageTag: 7a6b0ad5-eaaf-57e2-a3e4-7c08417dbfe0
+
+	/// Estimate: the rest of the hours, for visits that did not end in a sale.
+	measure 'Hours Without a Sale' = [Timed Hours] - [Hours With a Sale]
+		formatString: #,0
+		displayFolder: Time spent
+		lineageTag: 3cc7d082-ab36-53fa-af49-85052448949a
+
+	/// The middle value of cases per van route, if there are at least 5 routes.
+	measure 'Van Typical Cases' = IF ( CALCULATE ( [Timed Routes], KEEPFILTERS ( Routes[Route Type] = "Van sales" ) ) >= 5, CALCULATE ( MEDIAN ( Routes[Cases] ), KEEPFILTERS ( Routes[Timed Route] = "Yes" ), KEEPFILTERS ( Routes[Route Type] = "Van sales" ) ) )
+		formatString: #,0
+		displayFolder: Time spent
+		lineageTag: 436c1de2-7407-5d2c-b9ec-d5ad20c52059
+
+	/// The middle value of cases per presales route, if there are at least 5 routes.
+	measure 'Presales Typical Cases' = IF ( CALCULATE ( [Timed Routes], KEEPFILTERS ( Routes[Route Type] = "Presales" ) ) >= 5, CALCULATE ( MEDIAN ( Routes[Cases] ), KEEPFILTERS ( Routes[Timed Route] = "Yes" ), KEEPFILTERS ( Routes[Route Type] = "Presales" ) ) )
+		formatString: #,0
+		displayFolder: Time spent
+		lineageTag: 4683361e-7d31-544e-a3b3-1d2c09008c8d
+
+	/// Routes out for 4 hours or more that sold under 10 cases. A daily average when more days are picked.
+	measure 'Long Days Little Sold' = DIVIDE ( CALCULATE ( COUNTROWS ( Routes ), KEEPFILTERS ( Routes[Long Day] = "Yes" ) ) + 0, [Reports] )
+		formatString: #,0
+		displayFolder: Time spent
+		lineageTag: 23f4d4b3-aa40-5a61-a5e6-2bced4f61ba0
+
+	/// Hours between the first and the last visit.
+	measure 'Route Hours' = DIVIDE ( SUM ( Routes[Minutes] ), 60 )
+		formatString: #,0.0
+		displayFolder: Time spent
+		lineageTag: cbaf5f0f-8ec1-5a80-82db-a81eafaf7181
+
+	/// On how many days the route is in the list.
+	measure 'Days in List' = DISTINCTCOUNT ( Routes[Report Date] )
+		formatString: 0
+		displayFolder: Time spent
+		lineageTag: fc8cf22c-f8ec-58f5-ad39-7a82a6888d72
+
+	/// Text for the middle of the ring chart.
+	measure 'Hours in Centre' = FORMAT ( [Timed Hours] + 0, "#,0", "en-US" )
+		displayFolder: Time spent
+		lineageTag: e0cf9382-ef37-5d0d-b355-73a4d13153bb
+
+	/// Says how many routes the times come from.
+	measure 'Timed Line' = VAR s = CALCULATE ( COUNTROWS ( Routes ), Routes[Status] = "Started" ) RETURN "Uses the " & FORMAT ( [Timed Routes] + 0, "#,0", "en-US" ) & " of " & FORMAT ( s + 0, "#,0", "en-US" ) & " started routes with usable times. Travel is included"
+		displayFolder: Time spent
+		lineageTag: d0fbec8f-a712-5b4a-af25-d34d84f8506d
+
+	column 'Report Date'
+		dataType: dateTime
+		isHidden
+		formatString: dd mmm
+		lineageTag: 94478f57-7d61-50b0-8178-64a93a41b5dd
+		summarizeBy: none
+		sourceColumn: Report Date
+
+		annotation SummarizationSetBy = User
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Unit
+		dataType: string
+		lineageTag: 320ed6a9-e1ee-5654-b27b-496da7f476ca
+		summarizeBy: none
+		sourceColumn: Unit
+
+		annotation SummarizationSetBy = User
+
+	column 'Sales Manager'
+		dataType: string
+		lineageTag: 9f499fc7-6ea6-56ef-9d2d-bc3726fdd290
+		summarizeBy: none
+		sourceColumn: Sales Manager
+
+		annotation SummarizationSetBy = User
+
+	column 'Area Manager'
+		dataType: string
+		lineageTag: 9dcf8bcf-a2ac-5fff-b552-d391cf7db0b6
+		summarizeBy: none
+		sourceColumn: Area Manager
+
+		annotation SummarizationSetBy = User
+
+	column 'Team Leader'
+		dataType: string
+		lineageTag: afd3a8da-614e-53f4-9f49-03bbaa97aa1a
+		summarizeBy: none
+		sourceColumn: Team Leader
+
+		annotation SummarizationSetBy = User
+
+	column 'Location Code'
+		dataType: string
+		lineageTag: af35a38d-2069-57dc-87a4-b7c087ac485a
+		summarizeBy: none
+		sourceColumn: Location Code
+
+		annotation SummarizationSetBy = User
+
+	column Location
+		dataType: string
+		lineageTag: 55bf3e25-6f3a-519e-8307-43a891a114e5
+		summarizeBy: none
+		sourceColumn: Location
+
+		annotation SummarizationSetBy = User
+
+	column 'Route Code'
+		dataType: string
+		lineageTag: 0c0c59e8-42a7-5568-8a20-28a13b956eb4
+		summarizeBy: none
+		sourceColumn: Route Code
+
+		annotation SummarizationSetBy = User
+
+	column Route
+		dataType: string
+		lineageTag: 3de96f98-f829-58fa-85b1-fd27d7932007
+		summarizeBy: none
+		sourceColumn: Route
+
+		annotation SummarizationSetBy = User
+
+	column 'Route Type'
+		dataType: string
+		lineageTag: dcdf27f3-cfc8-57f8-ba79-6b5433d05606
+		summarizeBy: none
+		sourceColumn: Route Type
+
+		annotation SummarizationSetBy = User
+
+	column 'PSR Count'
+		dataType: int64
+		formatString: #,0
+		lineageTag: 9b0a527a-3e6f-55d2-ba69-1fef3f56ffa3
+		summarizeBy: none
+		sourceColumn: PSR Count
+
+		annotation SummarizationSetBy = User
+
+	column 'PSR Started Count'
+		dataType: int64
+		formatString: #,0
+		lineageTag: 9cbee2e1-c4d0-5090-8188-b66eac337a30
+		summarizeBy: none
+		sourceColumn: PSR Started Count
+
+		annotation SummarizationSetBy = User
+
+	column 'Van Count'
+		dataType: int64
+		formatString: #,0
+		lineageTag: 19ba7b63-2b1e-5b05-8c26-a254923634e4
+		summarizeBy: none
+		sourceColumn: Van Count
+
+		annotation SummarizationSetBy = User
+
+	column 'Van Started Count'
+		dataType: int64
+		formatString: #,0
+		lineageTag: 919b3bbd-7725-57f6-aa69-8d254d77efd7
+		summarizeBy: none
+		sourceColumn: Van Started Count
+
+		annotation SummarizationSetBy = User
+
+	column Outlets
+		dataType: int64
+		formatString: #,0
+		lineageTag: 1cec3f88-8587-5b14-9a8a-5c2eee1fc3da
+		summarizeBy: none
+		sourceColumn: Outlets
+
+		annotation SummarizationSetBy = User
+
+	column 'Planned Outlets'
+		dataType: int64
+		formatString: #,0
+		lineageTag: e72ea500-f027-52b3-ae37-e84b624b4a10
+		summarizeBy: none
+		sourceColumn: Planned Outlets
+
+		annotation SummarizationSetBy = User
+
+	column 'Visit Count'
+		dataType: int64
+		formatString: #,0
+		lineageTag: 583011ad-41cc-5a44-8a38-aa8564e53fa1
+		summarizeBy: none
+		sourceColumn: Visit Count
+
+		annotation SummarizationSetBy = User
+
+	column 'Planned Visit Count'
+		dataType: int64
+		formatString: #,0
+		lineageTag: 27264924-3aba-59a0-a0d2-512ed373b707
+		summarizeBy: none
+		sourceColumn: Planned Visit Count
+
+		annotation SummarizationSetBy = User
+
+	column 'Productive Count'
+		dataType: int64
+		formatString: #,0
+		lineageTag: bc5fd21a-d8d0-5b5c-92fc-d898889c2889
+		summarizeBy: none
+		sourceColumn: Productive Count
+
+		annotation SummarizationSetBy = User
+
+	column 'First Visit'
+		dataType: dateTime
+		formatString: dd mmm yyyy hh:nn
+		lineageTag: d4d01a7b-4ed3-52c7-8626-8c174ce70a64
+		summarizeBy: none
+		sourceColumn: First Visit
+
+		annotation SummarizationSetBy = User
+
+	column 'Last Visit'
+		dataType: dateTime
+		formatString: dd mmm yyyy hh:nn
+		lineageTag: d63696cf-11f3-5072-814e-344e0c848cb3
+		summarizeBy: none
+		sourceColumn: Last Visit
+
+		annotation SummarizationSetBy = User
+
+	column Minutes
+		dataType: int64
+		formatString: #,0
+		lineageTag: 5b7dc3a4-514b-53ef-8e47-34d3614c145e
+		summarizeBy: none
+		sourceColumn: Minutes
+
+		annotation SummarizationSetBy = User
+
+	column 'Order Cases'
+		dataType: double
+		formatString: #,0
+		lineageTag: f3ce1f68-87c9-58af-ad60-743dd23e4962
+		summarizeBy: none
+		sourceColumn: Order Cases
+
+		annotation SummarizationSetBy = User
+
+	column 'Invoice Cases'
+		dataType: double
+		formatString: #,0
+		lineageTag: 46ae9f93-85a5-570e-b88f-5910ba43540e
+		summarizeBy: none
+		sourceColumn: Invoice Cases
+
+		annotation SummarizationSetBy = User
+
+	column Cases
+		dataType: double
+		formatString: #,0
+		lineageTag: fad544f7-c4c7-53dc-908f-f9e83678e005
+		summarizeBy: none
+		sourceColumn: Cases
+
+		annotation SummarizationSetBy = User
+
+	column 'Retailer Label Cases'
+		dataType: double
+		formatString: #,0
+		lineageTag: 17dd4792-b0a1-532f-9df4-9983d7b4e7a4
+		summarizeBy: none
+		sourceColumn: Retailer Label Cases
+
+		annotation SummarizationSetBy = User
+
+	column 'Wholesale Label Cases'
+		dataType: double
+		formatString: #,0
+		lineageTag: 094355ca-026b-580a-b6a8-0ee19af0a27a
+		summarizeBy: none
+		sourceColumn: Wholesale Label Cases
+
+		annotation SummarizationSetBy = User
+
+	column 'No Label Cases'
+		dataType: double
+		formatString: #,0
+		lineageTag: 8b1f9d5e-bb6d-55d4-86dc-c54c975aa7e6
+		summarizeBy: none
+		sourceColumn: No Label Cases
+
+		annotation SummarizationSetBy = User
+
+	column 'Counter Cases per Location'
+		dataType: double
+		formatString: #,0
+		lineageTag: 381be38e-8ce0-5ec7-a49b-8dc3503927a9
+		summarizeBy: none
+		sourceColumn: Counter Cases per Location
+
+		annotation SummarizationSetBy = User
+
+	column 'Source File'
+		dataType: string
+		lineageTag: 02d44a6e-cbaf-59ff-9df7-78874d9bf84c
+		summarizeBy: none
+		sourceColumn: Source File
+
+		annotation SummarizationSetBy = User
+
+	column 'Entry Check'
+		dataType: string
+		lineageTag: 6394e4a4-b16c-5cdc-9e7a-db5b03943173
+		summarizeBy: none
+		sourceColumn: Entry Check
+
+		annotation SummarizationSetBy = User
+
+	column Status
+		dataType: string
+		lineageTag: 5b4cb270-b587-5808-a284-c56744915ad6
+		summarizeBy: none
+		sourceColumn: Status
+
+		annotation SummarizationSetBy = User
+
+	column Day
+		dataType: string
+		isHidden
+		lineageTag: a2008aa9-52dc-5f02-bf81-f9a0c0273436
+		summarizeBy: none
+		sourceColumn: Day
+		sortByColumn: 'Day Sort'
+
+		annotation SummarizationSetBy = User
+
+	column 'Day Sort'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 0cb4e9b8-e072-5de7-98b6-229c0db04da1
+		summarizeBy: none
+		sourceColumn: Day Sort
+
+		annotation SummarizationSetBy = User
+
+	column 'First Visit Hour'
+		dataType: string
+		lineageTag: 428f05ef-7710-5e78-b9db-3cb10964615a
+		summarizeBy: none
+		sourceColumn: First Visit Hour
+		sortByColumn: 'First Visit Hour Sort'
+
+		annotation SummarizationSetBy = User
+
+	column 'First Visit Hour Sort'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 6c314ff2-ebd4-514b-b165-3310c020762e
+		summarizeBy: none
+		sourceColumn: First Visit Hour Sort
+
+		annotation SummarizationSetBy = User
+
+	column 'Needs Check'
+		dataType: string
+		isHidden
+		lineageTag: df6f0dde-df98-51ca-9f4b-cc5feae5ee9a
+		summarizeBy: none
+		sourceColumn: Needs Check
+
+		annotation SummarizationSetBy = User
+
+	column 'Plan Basis'
+		dataType: string
+		lineageTag: 1e0832ed-0799-5496-a364-55eeb53fa44c
+		summarizeBy: none
+		sourceColumn: Plan Basis
+
+		annotation SummarizationSetBy = User
+
+	column 'Short Unit'
+		dataType: string
+		lineageTag: 61b14574-05dd-5a64-a0ce-6d4faa960058
+		summarizeBy: none
+		sourceColumn: Short Unit
+
+		annotation SummarizationSetBy = User
+
+	column 'Typical Cases'
+		dataType: double
+		formatString: #,0
+		lineageTag: 287c2ae7-b099-5678-804f-1ba75fa53b4f
+		summarizeBy: none
+		sourceColumn: Typical Cases
+
+		annotation SummarizationSetBy = User
+
+	column 'Below Similar'
+		dataType: string
+		lineageTag: d4684e9d-9c70-5249-9edf-901131045319
+		summarizeBy: none
+		sourceColumn: Below Similar
+
+		annotation SummarizationSetBy = User
+
+	column 'Timed Route'
+		dataType: string
+		isHidden
+		lineageTag: 0278ff2e-997e-5c8d-8473-8198bcb0f45b
+		summarizeBy: none
+		sourceColumn: Timed Route
+
+		annotation SummarizationSetBy = User
+
+	column 'Day Length'
+		dataType: string
+		lineageTag: 2643f736-ad36-5be7-bf40-bea7a0d8e60d
+		summarizeBy: none
+		sourceColumn: Day Length
+		sortByColumn: 'Day Length Sort'
+
+		annotation SummarizationSetBy = User
+
+	column 'Day Length Sort'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 96524be2-f4c0-51b2-8b4a-d74c443858b2
+		summarizeBy: none
+		sourceColumn: Day Length Sort
+
+		annotation SummarizationSetBy = User
+
+	column 'Long Day'
+		dataType: string
+		isHidden
+		lineageTag: d89d1cd5-f466-51a4-ac99-874a2813bbf9
+		summarizeBy: none
+		sourceColumn: Long Day
+
+		annotation SummarizationSetBy = User
+
+	partition Routes = m
+		mode: import
+		source =
+				let
+				    // Read the cleaned workbook that clean_data.py makes from the master
+				    Workbook = Excel.Workbook(File.Contents(#"Clean Workbook"), null, true),
+				    RouteSheet = Table.PromoteHeaders(Workbook{[Item="Routes", Kind="Sheet"]}[Data], [PromoteAllScalars=true]),
+				    LocationSheet = Table.PromoteHeaders(Workbook{[Item="Locations", Kind="Sheet"]}[Data], [PromoteAllScalars=true]),
+				    // Test entries are marked in the cleaned workbook and left out here
+				    RealRoutes = Table.SelectRows(RouteSheet, each [Test Entry] = "No"),
+				    RealLocations = Table.Buffer(Table.SelectRows(LocationSheet, each [Test Entry] = "No")),
+				    RouteRows = Table.RenameColumns(Table.SelectColumns(RealRoutes, {"Report Date", "Unit", "Sales Manager", "Area Manager", "Team Leader", "Location Code", "Location Name", "Route Code", "Route Name", "Route Type", "Total Outlets", "Planned Outlets", "Visits", "Planned Visits", "Sales Calls", "First Visit", "Last Visit", "Minutes First To Last", "Presales Cases", "Van Cases", "Cases Sold", "Retailer Cases", "Wholesale Cases", "Untagged Cases", "Source File", "Check", "Started", "Date In Report"}), {{"Location Name", "Location"}, {"Route Name", "Route"}, {"Total Outlets", "Outlets"}, {"Visits", "Visit Count"}, {"Planned Visits", "Planned Visit Count"}, {"Sales Calls", "Productive Count"}, {"Minutes First To Last", "Minutes"}, {"Presales Cases", "Order Cases"}, {"Van Cases", "Invoice Cases"}, {"Cases Sold", "Cases"}, {"Retailer Cases", "Retailer Label Cases"}, {"Wholesale Cases", "Wholesale Label Cases"}, {"Untagged Cases", "No Label Cases"}, {"Check", "Entry Check"}, {"Started", "Status"}}),
+				    // Locations without a route are not in the Routes sheet, but they can have counter sales
+				    NoRoute = Table.SelectRows(RealLocations, each [Presales Routes] + [Van Routes] = 0),
+				    NoRouteRows = Table.RenameColumns(Table.SelectColumns(NoRoute, {"Report Date", "Unit", "Sales Manager", "Area Manager", "Team Leader", "Location Code", "Location Name"}), {{"Location Name", "Location"}}),
+				    AllRows = Table.Combine({RouteRows, NoRouteRows}),
+				    // Counter sales and attendance belong to the location; the measures count them once per location
+				    PerLocation = Table.RenameColumns(Table.SelectColumns(RealLocations, {"Report Date", "Location Code", "Presales Routes", "PSRs Signed In", "Van Routes", "Vans Signed In", "Counter Sales Cases"}), {{"Presales Routes", "PSR Count"}, {"PSRs Signed In", "PSR Started Count"}, {"Van Routes", "Van Count"}, {"Vans Signed In", "Van Started Count"}, {"Counter Sales Cases", "Counter Cases per Location"}}),
+				    Joined = Table.ExpandTableColumn(Table.NestedJoin(AllRows, {"Report Date", "Location Code"}, PerLocation, {"Report Date", "Location Code"}, "At Location", JoinKind.LeftOuter), "At Location", {"PSR Count", "PSR Started Count", "Van Count", "Van Started Count", "Counter Cases per Location"}),
+				    Typed = Table.TransformColumnTypes(Joined, {{"Report Date", type date}, {"Date In Report", type date}, {"Unit", type text}, {"Sales Manager", type text}, {"Area Manager", type text}, {"Team Leader", type text}, {"Location Code", type text}, {"Location", type text}, {"Route Code", type text}, {"Route", type text}, {"Route Type", type text}, {"Outlets", Int64.Type}, {"Planned Outlets", Int64.Type}, {"Visit Count", Int64.Type}, {"Planned Visit Count", Int64.Type}, {"Productive Count", Int64.Type}, {"First Visit", type datetime}, {"Last Visit", type datetime}, {"Minutes", Int64.Type}, {"Order Cases", type number}, {"Invoice Cases", type number}, {"Cases", type number}, {"Retailer Label Cases", type number}, {"Wholesale Label Cases", type number}, {"No Label Cases", type number}, {"Source File", type text}, {"Entry Check", type text}, {"Status", type text}, {"PSR Count", Int64.Type}, {"PSR Started Count", Int64.Type}, {"Van Count", Int64.Type}, {"Van Started Count", Int64.Type}, {"Counter Cases per Location", type number}}, "en-US"),
+				    Filled = Table.TransformColumns(Typed, {
+				        {"Route", each _ ?? "No route", type text}, {"Route Type", each _ ?? "No route", type text},
+				        {"Cases", each _ ?? 0, type number}, {"Entry Check", each _ ?? "None", type text},
+				        {"Status", each if _ = null then "No route" else if _ = "Yes" then "Started" else "Not started", type text}}),
+				    Newest = List.Max(Filled[Report Date]),
+				    AddDay = Table.AddColumn(Filled, "Day", each if [Report Date] = Newest then "Latest day" else Date.ToText([Report Date], [Format="dd MMM yyyy", Culture="en-US"]), type text),
+				    AddDaySort = Table.AddColumn(AddDay, "Day Sort", each if [Report Date] = Newest then 0 else 100000 - Number.From([Report Date]), Int64.Type),
+				    // A first visit dated after the date inside the report is shown as 24+, not under its clock hour
+				    AddHourSort = Table.AddColumn(AddDaySort, "First Visit Hour Sort", each if [First Visit] = null then null else if Date.From([First Visit]) > [Date In Report] then 99 else Time.Hour([First Visit]), Int64.Type),
+				    AddHour = Table.AddColumn(AddHourSort, "First Visit Hour", each if [First Visit Hour Sort] = null then null else if [First Visit Hour Sort] = 99 then "24+" else Text.From([First Visit Hour Sort]), type text),
+				    AddNeeds = Table.AddColumn(AddHour, "Needs Check", each if [Entry Check] = "None" then "No" else "Yes", type text),
+				    // Some units list nearly every outlet as today's plan, so their compliance cannot be compared
+				    UnitPlan = Table.Group(AddNeeds, {"Report Date", "Unit"}, {{"Share", each (List.Sum([Planned Outlets]) ?? 0) / List.Max({List.Sum([Outlets]) ?? 0, 1}), type number}}),
+				    WithPlan = Table.ExpandTableColumn(Table.NestedJoin(AddNeeds, {"Report Date", "Unit"}, UnitPlan, {"Report Date", "Unit"}, "Plan", JoinKind.LeftOuter), "Plan", {"Share"}),
+				    AddPlan = Table.AddColumn(WithPlan, "Plan Basis", each if [Share] >= 0.9 then "Whole outlet list" else "Daily plan", type text),
+				    // A column of its own, so that long names can be shortened here for the small labels
+				    AddShort = Table.AddColumn(AddPlan, "Short Unit", each [Unit], type text),
+				    // Typical sales: the middle value of the started routes in the same unit and route type that day, if there are at least 5
+				    Similar = Table.Group(Table.SelectRows(AddShort, each [Status] = "Started"), {"Report Date", "Unit", "Route Type"}, {{"Typical Cases", each if Table.RowCount(_) >= 5 then List.Median([Cases]) else null, type number}}),
+				    WithSimilar = Table.ExpandTableColumn(Table.NestedJoin(AddShort, {"Report Date", "Unit", "Route Type"}, Similar, {"Report Date", "Unit", "Route Type"}, "Peers", JoinKind.LeftOuter), "Peers", {"Typical Cases"}),
+				    AddBelow = Table.AddColumn(WithSimilar, "Below Similar", each if [Status] = "Started" and [Typical Cases] <> null and [Visit Count] >= 10 and [Cases] < 0.5 * [Typical Cases] then "Yes" else "No", type text),
+				    // Times are usable with two or more visits, at least one minute per visit, and all visits on the day of the report
+				    AddTimed = Table.AddColumn(AddBelow, "Timed Route", each if ([Visit Count] ?? 0) > 1 and [Minutes] <> null and [Minutes] >= [Visit Count] and [Last Visit] <> null and Date.From([Last Visit]) = [Date In Report] then "Yes" else "No", type text),
+				    AddLengthSort = Table.AddColumn(AddTimed, "Day Length Sort", each if [Timed Route] = "No" then null else if [Minutes] < 60 then 1 else if [Minutes] < 120 then 2 else if [Minutes] < 240 then 3 else if [Minutes] < 360 then 4 else if [Minutes] < 480 then 5 else 6, Int64.Type),
+				    AddLength = Table.AddColumn(AddLengthSort, "Day Length", each if [Day Length Sort] = null then null else {"Under 1 hour", "1 to 2 hours", "2 to 4 hours", "4 to 6 hours", "6 to 8 hours", "8 hours or more"}{[Day Length Sort] - 1}, type text),
+				    // Long day with little sold: 4 hours or more and under 10 cases
+				    AddLong = Table.AddColumn(AddLength, "Long Day", each if [Timed Route] = "Yes" and [Minutes] >= 240 and [Cases] < 10 then "Yes" else "No", type text),
+				    Result = Table.RemoveColumns(AddLong, {"Share", "Date In Report"})
+				in
+				    Result
+
+	annotation PBI_ResultType = Table
+

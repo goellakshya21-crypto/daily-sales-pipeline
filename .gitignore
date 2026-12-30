@@ -1,0 +1,24 @@
+# Sign-in details: never commit these
+.env
+*.pfx
+*.p12
+*.pem
+*.key
+
+# Made by the pipeline. "python demo.py" makes them again.
+/daily_received/
+/consolidated/
+/analysis/
+/backups/
+/logs/
+/dashboard/data/Sales_Data.xlsx
+*.db
+*.tmp
+
+# Power BI's local cache, which holds a copy of the data
+.pbi/
+*.abf
+
+__pycache__/
+/venv/
+/.venv/

@@ -1,0 +1,5 @@
+expression 'Clean Workbook' = "C:\path\to\daily-sales-pipeline\dashboard\data\Sales_Clean.xlsx" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: 95a115a2-b248-5092-ade9-e59bffad402c
+
+	annotation PBI_ResultType = Text
+

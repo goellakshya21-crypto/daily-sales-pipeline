@@ -1,0 +1,93 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json",
+  "name": "trend",
+  "displayName": "Trend",
+  "displayOption": "FitToPage",
+  "height": 720,
+  "width": 1280,
+  "objects": {
+    "background": [
+      {
+        "properties": {
+          "color": {
+            "solid": {
+              "color": {
+                "expr": {
+                  "Literal": {
+                    "Value": "'#FFFFFF'"
+                  }
+                }
+              }
+            }
+          },
+          "image": {
+            "image": {
+              "name": {
+                "expr": {
+                  "Literal": {
+                    "Value": "'header.png'"
+                  }
+                }
+              },
+              "url": {
+                "expr": {
+                  "ResourcePackageItem": {
+                    "PackageName": "RegisteredResources",
+                    "PackageType": 1,
+                    "ItemName": "header.png"
+                  }
+                }
+              },
+              "scaling": {
+                "expr": {
+                  "Literal": {
+                    "Value": "'Fit'"
+                  }
+                }
+              }
+            }
+          },
+          "transparency": {
+            "expr": {
+              "Literal": {
+                "Value": "0D"
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  "visualInteractions": [
+    {
+      "source": "trend_pick_day",
+      "target": "trend_cases_by_day",
+      "type": "NoFilter"
+    },
+    {
+      "source": "trend_pick_day",
+      "target": "trend_started_by_day",
+      "type": "NoFilter"
+    },
+    {
+      "source": "trend_pick_day",
+      "target": "trend_per_sale_by_day",
+      "type": "NoFilter"
+    },
+    {
+      "source": "trend_pick_period",
+      "target": "trend_cases_by_day",
+      "type": "NoFilter"
+    },
+    {
+      "source": "trend_pick_period",
+      "target": "trend_started_by_day",
+      "type": "NoFilter"
+    },
+    {
+      "source": "trend_pick_period",
+      "target": "trend_per_sale_by_day",
+      "type": "NoFilter"
+    }
+  ]
+}

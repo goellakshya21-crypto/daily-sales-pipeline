@@ -1,0 +1,804 @@
+cultureInfo en-US
+
+	linguisticMetadata =
+			{
+			  "Version": "2.0.0",
+			  "Language": "en-US",
+			  "Entities": {
+			    "routes.retailer_sales": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Routes",
+			          "ConceptualProperty": "Retailer Sales"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Retailer": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "routes.wholesale_sales": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Routes",
+			          "ConceptualProperty": "Wholesale Sales"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Wholesale": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "routes.unlabelled_sales": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Routes",
+			          "ConceptualProperty": "Unlabelled Sales"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "No label": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "routes.cases_sold": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Routes",
+			          "ConceptualProperty": "Cases Sold"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "cases": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        },
+			        {
+			          "Cases sold on routes": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "routes.van_sales_cases": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Routes",
+			          "ConceptualProperty": "Van Sales Cases"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Van sales": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "routes.presales_cases": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Routes",
+			          "ConceptualProperty": "Presales Cases"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Presales": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "routes.short_unit": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Routes",
+			          "ConceptualProperty": "Short Unit"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Unit": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "routes.routes_listed": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Routes",
+			          "ConceptualProperty": "Routes Listed"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Listed": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        },
+			        {
+			          "Routes": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "routes.routes_signed_in": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Routes",
+			          "ConceptualProperty": "Routes Signed In"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Signed in": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "routes.routes_started": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Routes",
+			          "ConceptualProperty": "Routes Started"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Made a visit": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        },
+			        {
+			          "Routes started": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "routes.routes_with_a_sale": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Routes",
+			          "ConceptualProperty": "Routes With a Sale"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Made a sale": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "routes.counter_sales_cases": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Routes",
+			          "ConceptualProperty": "Counter Sales Cases"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Counter sales, cases": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "routes.visits": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Routes",
+			          "ConceptualProperty": "Visits"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Outlet visits": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "routes.strike_rate": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Routes",
+			          "ConceptualProperty": "Strike Rate"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Visits with a sale": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        },
+			        {
+			          "Visits with sale": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "routes.cases_per_productive_call": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Routes",
+			          "ConceptualProperty": "Cases per Productive Call"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Cases per sale": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "routes.routes_started_": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Routes",
+			          "ConceptualProperty": "Routes Started %"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Routes started": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        },
+			        {
+			          "Started": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "routes.van_routes_started": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Routes",
+			          "ConceptualProperty": "Van Routes Started"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Van sales": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "routes.presales_routes_started": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Routes",
+			          "ConceptualProperty": "Presales Routes Started"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Presales": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "routes.psrs_started_": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Routes",
+			          "ConceptualProperty": "PSRs Started %"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "PSRs in": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        },
+			        {
+			          "PSRs signed in": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "routes.vans_started_": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Routes",
+			          "ConceptualProperty": "Vans Started %"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Vans in": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        },
+			        {
+			          "Vans signed in": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "routes.plan_compliance": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Routes",
+			          "ConceptualProperty": "Plan Compliance"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Plan visited": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        },
+			        {
+			          "Planned outlets visited": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "routes.logged_in_bulk_": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Routes",
+			          "ConceptualProperty": "Logged in Bulk %"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Bulk logged": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "routes.planned_done": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Routes",
+			          "ConceptualProperty": "Planned Done"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Visited": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "routes.planned_missed": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Routes",
+			          "ConceptualProperty": "Planned Missed"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Not visited": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "routes.cases_per_started_route": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Routes",
+			          "ConceptualProperty": "Cases per Started Route"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Cases per started route": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "routes.named_leader_cases": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Routes",
+			          "ConceptualProperty": "Named Leader Cases"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Cases": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "routes.entry_check": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Routes",
+			          "ConceptualProperty": "Entry Check"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Reason": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "routes.routes_not_started": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Routes",
+			          "ConceptualProperty": "Routes Not Started"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Routes that did not start": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        },
+			        {
+			          "Routes": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        },
+			        {
+			          "Routes Not Started": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "routes.entries_to_check": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Routes",
+			          "ConceptualProperty": "Entries to Check"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Entries to check": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "routes.van_not_started": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Routes",
+			          "ConceptualProperty": "Van Not Started"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Van sales": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "routes.presales_not_started": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Routes",
+			          "ConceptualProperty": "Presales Not Started"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Presales": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "routes.van_started_by_hour": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Routes",
+			          "ConceptualProperty": "Van Started by Hour"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Van sales": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "routes.presales_started_by_hour": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Routes",
+			          "ConceptualProperty": "Presales Started by Hour"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Presales": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    }
+			  }
+			}
+		contentType: json
+

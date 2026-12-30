@@ -1,0 +1,85 @@
+/// For each Day and Period that can be chosen, the report dates it covers. It filters Dates, and Dates filters Routes.
+table 'Period Picker'
+	lineageTag: 05445026-42d3-5922-ab5c-104b6f626fee
+
+	column Day
+		dataType: string
+		lineageTag: 445d1c46-39dc-5b9b-853e-e1bad14e8496
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Day]
+		sortByColumn: 'Day Sort'
+
+		annotation SummarizationSetBy = Automatic
+
+	column Period
+		dataType: string
+		lineageTag: f8a8cbf6-aea5-5cea-8268-711773911502
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Period]
+		sortByColumn: 'Period Sort'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Chosen Date'
+		dataType: dateTime
+		isHidden
+		lineageTag: 15e152b6-4eb2-5913-a8e8-1693fc792902
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Chosen Date]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Covered Date'
+		dataType: dateTime
+		isHidden
+		lineageTag: 5495d9f4-c438-5548-b94a-c0dd0a434b56
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Covered Date]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Day Sort'
+		dataType: int64
+		isHidden
+		lineageTag: ca134721-d6ee-53fb-9d24-55c3c75f9795
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Day Sort]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Period Sort'
+		dataType: int64
+		isHidden
+		lineageTag: 33b6075c-f81a-51b0-b1e2-fef067f082fe
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Period Sort]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Period Picker' = calculated
+		mode: import
+		source =
+				VAR newest = MAXX ( Dates, Dates[Date] )
+				VAR periods = DATATABLE ( "Period", STRING, "Period Sort", INTEGER, { { "Single day", 1 }, { "Last 7 days", 2 }, { "Month to date", 3 } } )
+				VAR choices = CROSSJOIN ( SELECTCOLUMNS ( Dates, "Chosen Date", Dates[Date] ), periods )
+				VAR covered =
+				    GENERATE (
+				        choices,
+				        VAR d = [Chosen Date]
+				        VAR startDay = SWITCH ( [Period Sort], 1, d, 2, d - 6, 3, DATE ( YEAR ( d ), MONTH ( d ), 1 ) )
+				        RETURN SELECTCOLUMNS ( FILTER ( Dates, Dates[Date] >= startDay && Dates[Date] <= d ), "Covered Date", Dates[Date] )
+				    )
+				RETURN
+				    UNION (
+				        ADDCOLUMNS ( covered, "Day", FORMAT ( [Chosen Date], "dd mmm yyyy", "en-US" ), "Day Sort", INT ( newest - [Chosen Date] ) ),
+				        ADDCOLUMNS ( FILTER ( covered, [Chosen Date] = newest ), "Day", "Latest day", "Day Sort", -1 )
+				    )
+
+	annotation PBI_ResultType = Table
+

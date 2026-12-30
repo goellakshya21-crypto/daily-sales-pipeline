@@ -1,0 +1,9 @@
+relationship 6462fdfb-502d-5f22-83df-1379dcc8e29f
+	fromColumn: Routes.'Report Date'
+	toColumn: Dates.Date
+
+relationship 8d6b26a9-7bc4-5638-990d-4aac2242fc1b
+	crossFilteringBehavior: bothDirections
+	fromColumn: 'Period Picker'.'Covered Date'
+	toColumn: Dates.Date
+
