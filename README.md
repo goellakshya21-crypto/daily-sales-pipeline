@@ -4,6 +4,8 @@ Turns the Excel sales report that arrives by email every day into a cleaned data
 
 **Everything in this repo is made up.** The company, places, people and figures come from a script with a fixed seed ([make_sample_reports.py](make_sample_reports.py)). No real business data is included.
 
+![The Overview page of the dashboard, with made-up data](docs/overview.png)
+
 ## The problem
 
 A drinks distributor gets one Excel report a day, with a row for every delivery route. Looking at one day is easy. Comparing days is not, because the reports are separate files, and they are messy:
@@ -86,7 +88,7 @@ The rest is in the `RULES` table of [clean_data.py](clean_data.py).
 
 ## The dashboard
 
-The dashboard has 7 pages, each with filters for the period and unit. The model has 79 DAX measures.
+The dashboard has 7 pages, each with filters for the period, day, unit and route type. The model has 79 DAX measures.
 
 | Page | Question it answers |
 |---|---|
@@ -97,6 +99,12 @@ The dashboard has 7 pages, each with filters for the period and unit. The model 
 | Time spent | How long are teams out, and is the time worth it? |
 | Follow up | Which routes need a call today? |
 | Trend | How do the days compare? |
+
+| | |
+|---|---|
+| **Field execution**<br>![Field execution page](docs/field-execution.png) | **Teams**<br>![Teams page](docs/teams.png) |
+| **Sales drivers**<br>![Sales drivers page](docs/sales-drivers.png) | **Time spent**<br>![Time spent page](docs/time-spent.png) |
+| **Follow up**<br>![Follow up page](docs/follow-up.png) | **Trend**<br>![Trend page](docs/trend.png) |
 
 It is saved as a Power BI project (PBIP), so the model and the pages are text files that can be compared in Git.
 
@@ -124,6 +132,7 @@ It is saved as a Power BI project (PBIP), so the model and the pages are text fi
 | [demo.py](demo.py), [make_sample_reports.py](make_sample_reports.py) | The demo and its made-up reports |
 | [tests/](tests) | 10 tests of the whole flow, with a stand-in for the mailbox |
 | [dashboard/](dashboard) | The Power BI project |
+| [docs/](docs) | The pictures in this README |
 
 ## Use it with a mailbox
 
